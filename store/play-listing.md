@@ -95,17 +95,48 @@ A mentés funkció **nem** számít adatgyűjtésnek: az adat nem a fejlesztőh�
 hanem oda, ahova a felhasználó küldi. A Google útmutatója szerint a felhasználó
 által kezdeményezett megosztás nem tartozik a bejelentendő körbe.
 
+## Alkalmazás tartalma (App content) — űrlapválaszok
+
+| Űrlap | Válasz |
+|---|---|
+| Adatvédelmi irányelvek | `https://rolkadb.github.io/koltsegveto-adatvedelem/` |
+| Hozzáférés az alkalmazáshoz | Minden funkció elérhető bejelentkezés nélkül |
+| Hirdetések | Nem tartalmaz |
+| Tartalmi besorolás (IARC) | Kategória: *Segédprogram, termelékenység, kommunikáció vagy egyéb*; minden kérdésre **Nem** → várhatóan PEGI 3 |
+| Célközönség | **18 év felett** (pénzügyi témájú; a „Családok” irányelvek így nem vonatkoznak rá) |
+| Egészségügyi alkalmazás | Nem |
+| **Pénzügyi funkciók** | **„Az alkalmazásom nem nyújt pénzügyi funkciókat”** |
+| Kormányzati alkalmazás | Nem |
+
+**Pénzügyi funkciók – miért ez a válasz:** az űrlap listája banki, hitel-,
+fizetési, kereskedési és tanácsadási szolgáltatásokat sorol fel; kiadásnaplóra
+vagy költségvetés-tervezőre nincs külön opció. A Költségvető nem kapcsolódik
+bankhoz, nem mozgat pénzt, nem ad személyre szabott pénzügyi tanácsot – csak
+azt tárolja a telefonon, amit a felhasználó beír. Ezt az űrlapot minden appnál
+ki kell tölteni, akkor is, ha nincs pénzügyi funkció. Személyes fejlesztői
+fiókkal is kiadható (szervezeti fiók csak pl. hitelappokhoz kell).
+
+**Engedélyek:** a végleges manifestben csak `INTERNET` (a React Native
+alapból kéri, hívást nem indít az app) és `VIBRATE`. Tároló- és
+fedőablak-engedély tiltva.
+
 ## Képanyag
 
 | Elem | Méret | Állapot |
 |---|---|---|
 | Alkalmazásikon | 512×512 PNG | `store/play-icon-512.png` |
 | Fejléckép | 1024×500 PNG | `store/play-feature-1024x500.png` |
-| Képernyőképek | min. 2 db, 9:16 | a készülékről készítendő |
+| Képernyőképek | 1080×2400 (min. 2, max. 8) | `store/screenshots/` – emulátorról |
 
-A képernyőképek iPhone-ról is készülhetnek — a Play nem követeli meg, hogy
-Android eszközről származzanak. Arra kell figyelni, hogy ne legyen rajtuk
-iOS-specifikus elem (például iOS-es dátumválasztó vagy állapotsáv).
+**Képernyőképek sorrendje** (`store/screenshots/`, Android-emulátorról, 9:41-es
+demó állapotsorral, kitalált demóadatokkal):
 
-Javasolt képernyők: Kezdőlap egyenleggel, Statisztika diagramokkal, Tételek
-listája, Profil a színválasztóval.
+1. `1-kezdolap.png` – Kezdőlap: havi egyenleg, 40 napos sorozat, „Fa” szint, havi keret 83%
+2. `2-rogzites.png` – gyors rögzítés kategóriákkal, alatta a legutóbbi tételek
+3. `3-statisztika.png` – bevétel/kiadás arány fánkdiagramon, kiadások kategóriánként
+4. `4-tetelek.png` – a hónap tételei, ismétlődő fizetéssel
+5. `5-szinvilag.png` – Profil: nyolc színvilág (Rózsakert kiválasztva)
+
+A demóadatokat egy mentésfájl visszatöltésével töltöttük be (ez egyben a
+visszaállítás próbája is volt); a „Mentés mappába” gomb a Documents mappába
+helyesen mentett.
