@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { BackupError, exportBackup, importBackup } from '../lib/backup';
+import { BackupError, exportBackup, importBackup, saveBackupToFolder } from '../lib/backup';
 import { useApp, useThemedStyles } from '../lib/store';
 import { SERIF, type Theme } from '../lib/theme';
 import { Card } from './Card';
 
-type Busy = 'export' | 'import' | null;
+type Busy = 'folder' | 'export' | 'import' | null;
+
+/** Mappába mentés csak Androidon: ott a megosztó fiók nélkül nem ment helyben. */
+const CAN_PICK_FOLDER = Platform.OS === 'android';
 
 function message(err: unknown): string {
   if (err instanceof BackupError) return err.message;
@@ -18,6 +21,18 @@ export function BackupPanel() {
   const { entries, recurring, settings, appearance, restoreBackup, theme } = useApp();
   const styles = useThemedStyles(makeStyles);
   const [busy, setBusy] = useState<Busy>(null);
+
+  async function handleFolder() {
+    setBusy('folder');
+    try {
+      const name = await saveBackupToFolder({ entries, recurring, settings, appearance });
+      if (name) Alert.alert('Elmentve', `A mentés neve: ${name}`);
+    } catch (err) {
+      Alert.alert('Nem sikerült a mentés', message(err));
+    } finally {
+      setBusy(null);
+    }
+  }
 
   async function handleExport() {
     setBusy('export');
@@ -78,19 +93,39 @@ export function BackupPanel() {
       </Text>
 
       <Card style={styles.card}>
+        {CAN_PICK_FOLDER && (
+          <Pressable
+            onPress={handleFolder}
+            disabled={busy !== null}
+            style={({ pressed }) => [
+              styles.button,
+              { backgroundColor: theme.accent },
+              (pressed || busy !== null) && styles.pressed,
+            ]}
+          >
+            {busy === 'folder' ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text style={styles.buttonText}>Mentés mappába</Text>
+            )}
+          </Pressable>
+        )}
+
         <Pressable
           onPress={handleExport}
           disabled={busy !== null}
           style={({ pressed }) => [
             styles.button,
-            { backgroundColor: theme.accent },
+            CAN_PICK_FOLDER ? styles.buttonGhost : { backgroundColor: theme.accent },
             (pressed || busy !== null) && styles.pressed,
           ]}
         >
           {busy === 'export' ? (
-            <ActivityIndicator color="#FFFFFF" />
+            <ActivityIndicator color={CAN_PICK_FOLDER ? theme.accent : '#FFFFFF'} />
           ) : (
-            <Text style={styles.buttonText}>Mentés készítése</Text>
+            <Text style={[styles.buttonText, CAN_PICK_FOLDER && { color: theme.accent }]}>
+              {CAN_PICK_FOLDER ? 'Küldés (Drive, e-mail…)' : 'Mentés készítése'}
+            </Text>
           )}
         </Pressable>
 
@@ -114,9 +149,13 @@ export function BackupPanel() {
       </Card>
 
       <Text style={styles.hint}>
-        A mentés egy JSON fájl, amit elmenthetsz a Fájlok appba, elküldheted
-        e-mailben, vagy feltöltheted felhőbe. Visszatöltéskor a jelenlegi
-        adataid helyére lép — ezért előtte mindig rákérdezek.
+        {CAN_PICK_FOLDER
+          ? 'A mentés egy JSON fájl. Elteheted egy mappába a telefonon (pl. Documents), ' +
+            'vagy elküldheted magadnak e-mailben, felhőbe. '
+          : 'A mentés egy JSON fájl, amit elmenthetsz a Fájlok appba, elküldheted ' +
+            'e-mailben, vagy feltöltheted felhőbe. '}
+        Visszatöltéskor a jelenlegi adataid helyére lép — ezért előtte mindig
+        rákérdezek.
       </Text>
     </View>
   );
