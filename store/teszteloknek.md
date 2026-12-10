@@ -4,6 +4,10 @@ A Google előírása szerint az első éles kiadás előtt **legalább 12 teszte
 14 egymást követő napon át** benne kell maradnia a zárt tesztben. Ez a szöveg
 a megszólításukhoz készült — átmásolható üzenetküldőbe vagy e-mailbe.
 
+Ha mindkét appot ugyanazokkal tesztelteted (ez a javasolt), a közös
+felkérés, emlékeztetők és Google-csoport-útmutató a Mentes repójában van:
+`vonalkod/store/tesztelo-toborzas.md`.
+
 Két változat van: egy rövid a felkéréshez, és egy hosszabb, ami a belépés után
 segít nekik elindulni.
 
@@ -24,10 +28,10 @@ két héten át tesztelnie kell. Ezért kérlek: benne lennél?
 Amire szükség van:
 • Android telefon
 • a Google-fiókod címe, amivel a Play Store-ba be vagy jelentkezve
-• hogy a két hét alatt fent maradjon a telefonodon
+• hogy a két hét alatt fent maradjon a telefonodon, és hetente néhányszor
+  megnyisd (a Google nézi, hogy használják-e)
 
-Nem kell semmit csinálnod vele, elég ha fent van. Ha kipróbálod és szólsz, ha
-valami zavaró, annak külön örülök.
+Ha kipróbálod és szólsz, ha valami zavaró, annak külön örülök.
 
 Ha jöhet, küldd át a Google-fiókod e-mail-címét, és utána kapsz egy linket.
 ```
