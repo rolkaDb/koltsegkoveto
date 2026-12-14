@@ -2,6 +2,7 @@ import {
   formatMoney,
   isValidCode,
   parseAmount,
+  parseRate,
   rateOf,
   roundForCurrency,
   toBase,
@@ -111,5 +112,20 @@ describe('isValidCode', () => {
     expect(isValidCode('EURO')).toBe(false);
     expect(isValidCode('EU')).toBe(false);
     expect(isValidCode('E1R')).toBe(false);
+  });
+});
+
+describe('parseRate', () => {
+  it('négy tizedesig elfogad – a gyenge pénznemekhez kell', () => {
+    expect(parseRate('0,0241')).toBe(0.0241);
+    expect(parseRate('391.45')).toBe(391.45);
+    expect(parseRate('400')).toBe(400);
+  });
+
+  it('elutasítja a nullát, a szöveget és az öt tizedest', () => {
+    expect(parseRate('0')).toBeNull();
+    expect(parseRate('0,0000')).toBeNull();
+    expect(parseRate('euró')).toBeNull();
+    expect(parseRate('0,00001')).toBeNull();
   });
 });

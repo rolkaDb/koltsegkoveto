@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -25,7 +26,7 @@ import {
   type Settings,
 } from './storage';
 import { BASE_CURRENCY, toBase } from './money';
-import { generateDueEntries, monthKeyOfDate } from './recurring';
+import { applyEntryPatch, generateDueEntries, monthKeyOfDate } from './recurring';
 import { computeStreak, type Streak } from './streak';
 import { buildTheme, type Intensity, type Theme } from './theme';
 import type { Entry, MonthRef, Recurring } from './types';
@@ -86,30 +87,47 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [month, setMonth] = useState<MonthRef>(currentMonth);
   const [loaded, setLoaded] = useState(false);
 
+  /**
+   * Azok a részek, amelyeket induláskor nem sikerült kiolvasni. Ezekre ebben
+   * a futásban nem írunk: az üres kezdőállapot különben felülírná a tárolóban
+   * lévő valódi adatot. (A sérült, de kiolvasható tartalmat a storage maga
+   * kezeli: félreteszi, és alapértékkel indul.)
+   */
+  const unreadable = useRef(new Set<string>());
+
   // Induláskor egyszer: visszatöltjük a mentett tételeket és a megjelenést.
+  // Részenként, hogy egy hibás rész ne vigye magával a többit.
   useEffect(() => {
     let cancelled = false;
 
     (async () => {
-      try {
-        const [storedEntries, storedAppearance, storedSettings, storedRecurring] =
-          await Promise.all([
-            loadEntries(),
-            loadAppearance(),
-            loadSettings(),
-            loadRecurring(),
-          ]);
+      const [storedEntries, storedAppearance, storedSettings, storedRecurring] =
+        await Promise.allSettled([
+          loadEntries(),
+          loadAppearance(),
+          loadSettings(),
+          loadRecurring(),
+        ]);
 
-        if (cancelled) return;
-        setEntries(storedEntries);
-        setAppearance(storedAppearance);
-        setSettings(storedSettings);
-        setRecurring(storedRecurring);
-      } catch (err) {
-        console.warn('Nem sikerult betolteni a mentett adatokat:', err);
-      } finally {
-        if (!cancelled) setLoaded(true);
-      }
+      if (cancelled) return;
+
+      const take = <T,>(
+        name: string,
+        result: PromiseSettledResult<T>,
+        apply: (value: T) => void
+      ) => {
+        if (result.status === 'fulfilled') apply(result.value);
+        else {
+          unreadable.current.add(name);
+          console.warn(`Nem sikerult betolteni (${name}):`, result.reason);
+        }
+      };
+
+      take('entries', storedEntries, setEntries);
+      take('appearance', storedAppearance, setAppearance);
+      take('settings', storedSettings, setSettings);
+      take('recurring', storedRecurring, setRecurring);
+      setLoaded(true);
     })();
 
     return () => {
@@ -120,28 +138,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Minden változásnál mentünk - de csak a betöltés után, különben
   // az induló üres lista felülírná a tárolóban lévő valódi adatot.
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || unreadable.current.has('entries')) return;
     saveEntries(entries).catch((err) =>
       console.warn('Nem sikerult menteni a tételeket:', err)
     );
   }, [entries, loaded]);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || unreadable.current.has('appearance')) return;
     saveAppearance(appearance).catch((err) =>
       console.warn('Nem sikerult menteni a megjelenest:', err)
     );
   }, [appearance, loaded]);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || unreadable.current.has('settings')) return;
     saveSettings(settings).catch((err) =>
       console.warn('Nem sikerult menteni a beallitasokat:', err)
     );
   }, [settings, loaded]);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || unreadable.current.has('recurring')) return;
     saveRecurring(recurring).catch((err) =>
       console.warn('Nem sikerult menteni az ismetlodo teteleket:', err)
     );
@@ -196,20 +214,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const updateEntry = useCallback(
     (id: string, patch: Partial<Omit<Entry, 'id'>>) => {
       const target = entries.find((e) => e.id === id);
+      if (!target) return;
 
-      // Ha egy generált tételt más hónapra mozgatnak, az eredeti hónap
-      // kihagyottá válik - különben oda újragenerálódna egy másolat.
-      if (
-        target?.recurringId &&
-        patch.date &&
-        monthKeyOfDate(patch.date) !== monthKeyOfDate(target.date)
-      ) {
-        markSkipped(target.recurringId, target.date);
-      }
+      // A szabályból keletkezett, más hónapra mozgatott tétel leválik a
+      // szabályról, az eredeti hónapja pedig kihagyottá válik (részletek
+      // az applyEntryPatch-nél).
+      const { entry: next, skipKey } = applyEntryPatch(target, patch);
+      if (skipKey && target.recurringId) markSkipped(target.recurringId, target.date);
 
-      setEntries((prev) =>
-        prev.map((e) => (e.id === id ? { ...e, ...patch } : e))
-      );
+      setEntries((prev) => prev.map((e) => (e.id === id ? next : e)));
     },
     [entries, markSkipped]
   );
@@ -248,6 +261,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const restoreBackup = useCallback((data: BackupData) => {
+    // A visszatöltés szándékos csere: innentől minden részt szabad írni.
+    unreadable.current.clear();
     setEntries(data.entries);
     setRecurring(data.recurring);
     setSettings(data.settings);

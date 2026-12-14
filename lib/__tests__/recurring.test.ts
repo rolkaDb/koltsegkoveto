@@ -1,5 +1,5 @@
-import { daysInMonth, generateDueEntries, monthKey } from '../recurring';
-import type { Recurring } from '../types';
+import { applyEntryPatch, daysInMonth, generateDueEntries, monthKey } from '../recurring';
+import type { Entry, Recurring } from '../types';
 
 /** 2026. augusztus 15., dél. */
 const NOW = new Date(2026, 7, 15, 12, 0, 0);
@@ -99,5 +99,65 @@ describe('daysInMonth', () => {
     expect(daysInMonth(2026, 1)).toBe(28); // február, nem szökőév
     expect(daysInMonth(2024, 1)).toBe(29); // február, szökőév
     expect(daysInMonth(2026, 3)).toBe(30); // április
+  });
+});
+
+describe('applyEntryPatch', () => {
+  /** A júliusi Netflix, ahogy a szabály létrehozta. */
+  const july: Entry = {
+    id: 'r1-2026-6',
+    amount: 4990,
+    category: 'Szórakozás',
+    note: 'Netflix',
+    date: new Date(2026, 6, 5, 12).toISOString(),
+    kind: 'expense',
+    recurringId: 'r1',
+  };
+
+  it('hónapon belüli módosításnál a szabályhoz tartozik marad', () => {
+    const { entry, skipKey } = applyEntryPatch(july, {
+      date: new Date(2026, 6, 20, 12).toISOString(),
+      amount: 5490,
+    });
+
+    expect(entry.recurringId).toBe('r1');
+    expect(entry.amount).toBe(5490);
+    expect(skipKey).toBeNull();
+  });
+
+  it('más hónapra mozgatva leválik, és az eredeti hónap kihagyott lesz', () => {
+    const { entry, skipKey } = applyEntryPatch(july, {
+      date: new Date(2026, 7, 2, 12).toISOString(),
+    });
+
+    expect(entry.recurringId).toBeUndefined();
+    expect(skipKey).toBe(monthKey({ year: 2026, month: 6 }));
+  });
+
+  /**
+   * A valódi hiba, amit ez kivéd: a későn (augusztusban) fizetett júliusi
+   * tétel miatt nem jött létre az augusztusi.
+   */
+  it('a késve fizetett tétel nem nyeli el a következő hónap tételét', () => {
+    const { entry: moved, skipKey } = applyEntryPatch(july, {
+      date: new Date(2026, 7, 2, 12).toISOString(),
+    });
+    const r = rule({ skipped: [skipKey!] });
+
+    const created = generateDueEntries([r], [moved], NOW);
+    const months = created.map((e) => new Date(e.date).getMonth());
+
+    expect(months).toContain(7); // az augusztusi létrejön
+    expect(months).not.toContain(6); // a júliusi nem jön vissza
+  });
+
+  it('a kézi tételt nem érinti', () => {
+    const { recurringId, ...manual } = july;
+    const { entry, skipKey } = applyEntryPatch(manual, {
+      date: new Date(2026, 7, 2, 12).toISOString(),
+    });
+
+    expect(entry.recurringId).toBeUndefined();
+    expect(skipKey).toBeNull();
   });
 });

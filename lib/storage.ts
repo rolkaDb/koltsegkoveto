@@ -98,9 +98,38 @@ export function normalizeRecurring(raw: unknown): Recurring[] {
     .filter((r): r is Recurring => r !== null && r.amount > 0);
 }
 
+/**
+ * Tárolt JSON beolvasása.
+ *
+ * Ha a tartalom sérült (nem JSON), nem dobjuk el és nem is állunk meg vele:
+ * a nyers szöveget félretesszük a `<kulcs>.serult` alá, hogy kézzel még
+ * menthető legyen, és alapértékkel megyünk tovább. Enélkül egy sérült
+ * színbeállítás is megakasztaná az indulást.
+ *
+ * Ha maga az olvasás hibázik, azt továbbdobjuk: ilyenkor a hívó nem írhat
+ * a kulcsra, mert nem tudja, mi van benne.
+ */
+async function readJson<T>(key: string, normalize: (raw: unknown) => T, fallback: T): Promise<T> {
+  const raw = await AsyncStorage.getItem(key);
+  if (raw === null) return fallback;
+
+  try {
+    return normalize(JSON.parse(raw));
+  } catch {
+    const backupKey = `${key}.serult`;
+    try {
+      if ((await AsyncStorage.getItem(backupKey)) === null) {
+        await AsyncStorage.setItem(backupKey, raw);
+      }
+    } catch {
+      // A félretétel csak óvintézkedés; ha nem sikerül, attól még induljunk el.
+    }
+    return fallback;
+  }
+}
+
 export async function loadRecurring(): Promise<Recurring[]> {
-  const raw = await AsyncStorage.getItem(RECURRING_KEY);
-  return raw ? normalizeRecurring(JSON.parse(raw)) : [];
+  return readJson(RECURRING_KEY, normalizeRecurring, []);
 }
 
 export async function saveRecurring(rules: Recurring[]): Promise<void> {
@@ -108,8 +137,7 @@ export async function saveRecurring(rules: Recurring[]): Promise<void> {
 }
 
 export async function loadEntries(): Promise<Entry[]> {
-  const raw = await AsyncStorage.getItem(ENTRIES_KEY);
-  return raw ? normalizeEntries(JSON.parse(raw)) : [];
+  return readJson(ENTRIES_KEY, normalizeEntries, []);
 }
 
 export async function saveEntries(entries: Entry[]): Promise<void> {
@@ -130,8 +158,7 @@ export function normalizeAppearance(parsed: unknown): Appearance {
 }
 
 export async function loadAppearance(): Promise<Appearance> {
-  const raw = await AsyncStorage.getItem(APPEARANCE_KEY);
-  return raw ? normalizeAppearance(JSON.parse(raw)) : DEFAULT_APPEARANCE;
+  return readJson(APPEARANCE_KEY, normalizeAppearance, DEFAULT_APPEARANCE);
 }
 
 export async function saveAppearance(value: Appearance): Promise<void> {
@@ -165,8 +192,7 @@ export function normalizeSettings(parsed: unknown): Settings {
 }
 
 export async function loadSettings(): Promise<Settings> {
-  const raw = await AsyncStorage.getItem(SETTINGS_KEY);
-  return raw ? normalizeSettings(JSON.parse(raw)) : DEFAULT_SETTINGS;
+  return readJson(SETTINGS_KEY, normalizeSettings, DEFAULT_SETTINGS);
 }
 
 export async function saveSettings(value: Settings): Promise<void> {

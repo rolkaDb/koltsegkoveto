@@ -79,3 +79,29 @@ export function generateDueEntries(
 
   return created;
 }
+
+/**
+ * Egy tétel módosítása, az ismétlődő szabályokra figyelve.
+ *
+ * Ha egy szabályból keletkezett tételt más hónapra mozgatnak:
+ * - az eredeti hónap kihagyottá válik (`skipKey`), különben oda
+ *   újragenerálódna egy másolat;
+ * - a tétel leválik a szabályról. Ha megtartaná a jelölést, az új hónapban
+ *   „már megvan”-nak számítana, és elmaradna annak a hónapnak a saját
+ *   tétele: a későn fizetett januári lakbér miatt nem jönne a februári.
+ */
+export function applyEntryPatch(
+  entry: Entry,
+  patch: Partial<Omit<Entry, 'id'>>
+): { entry: Entry; skipKey: string | null } {
+  const next: Entry = { ...entry, ...patch };
+  const movedOut =
+    !!entry.recurringId &&
+    !!patch.date &&
+    monthKeyOfDate(patch.date) !== monthKeyOfDate(entry.date);
+
+  if (!movedOut) return { entry: next, skipKey: null };
+
+  delete next.recurringId;
+  return { entry: next, skipKey: monthKeyOfDate(entry.date) };
+}

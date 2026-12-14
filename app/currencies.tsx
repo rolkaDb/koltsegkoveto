@@ -12,7 +12,7 @@ import {
 import { useRouter } from 'expo-router';
 
 import { formatHuf } from '../lib/format';
-import { BASE_CURRENCY, isValidCode, parseAmount, type Currency } from '../lib/money';
+import { BASE_CURRENCY, isValidCode, parseRate, type Currency } from '../lib/money';
 import { useApp, useThemedStyles } from '../lib/store';
 import { SERIF, type Theme } from '../lib/theme';
 import { Card } from '../components/Card';
@@ -34,7 +34,7 @@ export default function CurrenciesScreen() {
   const [rate, setRate] = useState('');
 
   const upper = code.trim().toUpperCase();
-  const parsedRate = parseAmount(rate);
+  const parsedRate = parseRate(rate);
   const exists = settings.currencies.some((c) => c.code === upper);
   const canAdd =
     isValidCode(upper) && upper !== BASE_CURRENCY && !exists && parsedRate !== null;
@@ -205,7 +205,7 @@ function CurrencyRow({
   const [draft, setDraft] = useState(String(currency.rate));
 
   function commit() {
-    const value = parseAmount(draft);
+    const value = parseRate(draft);
     if (value === null) {
       setDraft(String(currency.rate)); // érvénytelen érték: visszaáll
       return;

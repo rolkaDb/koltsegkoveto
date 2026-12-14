@@ -56,6 +56,19 @@ export function parseAmount(text: string): number | null {
 }
 
 /**
+ * Beírt árfolyam -> szám. Mint a `parseAmount`, de négy tizedesjegyig: a
+ * gyenge pénznemek egysége egy forintnál jóval kevesebb (1 IDR ≈ 0,024 Ft),
+ * ezeket két tizedessel nem lehetne megadni.
+ */
+export function parseRate(text: string): number | null {
+  const cleaned = text.replace(/\s/g, '').replace(',', '.');
+  if (!/^\d+(\.\d{1,4})?$/.test(cleaned)) return null;
+
+  const value = Number(cleaned);
+  return value > 0 ? value : null;
+}
+
+/**
  * Az adott pénznemben értelmes pontosságra kerekít.
  *
  * Ezt mentés előtt kell futtatni. Enélkül forintnál eltérne a tárolt és a

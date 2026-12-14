@@ -1,4 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import {
+  DEFAULT_APPEARANCE,
+  loadAppearance,
+  loadEntries,
   normalizeAppearance,
   normalizeEntries,
   normalizeRecurring,
@@ -139,5 +144,43 @@ describe('normalizeAppearance', () => {
   it('megőrzi az érvényes beállítást', () => {
     const appearance = normalizeAppearance({ palette: 'Levendula', intensity: 'deep' });
     expect(appearance).toEqual({ palette: 'Levendula', intensity: 'deep' });
+  });
+});
+
+describe('sérült tároló', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  it('a sérült tartalmat félreteszi, és alapértékkel indul', async () => {
+    await AsyncStorage.setItem('koltsegkoveto.appearance.v1', '{"palette": "zöld"');
+
+    await expect(loadAppearance()).resolves.toEqual(DEFAULT_APPEARANCE);
+    expect(await AsyncStorage.getItem('koltsegkoveto.appearance.v1.serult')).toBe(
+      '{"palette": "zöld"'
+    );
+  });
+
+  it('a korábban félretett példányt nem írja felül', async () => {
+    await AsyncStorage.setItem('koltsegkoveto.expenses.v1.serult', 'első');
+    await AsyncStorage.setItem('koltsegkoveto.expenses.v1', 'második');
+
+    await expect(loadEntries()).resolves.toEqual([]);
+    expect(await AsyncStorage.getItem('koltsegkoveto.expenses.v1.serult')).toBe('első');
+  });
+
+  it('ép tartalomnál nem tesz félre semmit', async () => {
+    await AsyncStorage.setItem('koltsegkoveto.expenses.v1', '[]');
+
+    await expect(loadEntries()).resolves.toEqual([]);
+    expect(await AsyncStorage.getItem('koltsegkoveto.expenses.v1.serult')).toBeNull();
+  });
+
+  /** Olvasási hibánál a hívónak tudnia kell róla, hogy ne írja felül a kulcsot. */
+  it('olvasási hibát továbbdob', async () => {
+    const spy = jest.spyOn(AsyncStorage, 'getItem').mockRejectedValueOnce(new Error('I/O'));
+
+    await expect(loadEntries()).rejects.toThrow('I/O');
+    spy.mockRestore();
   });
 });
