@@ -43,6 +43,7 @@ MIT TUD
   dátummal
 • Havi egyenleg, bevétel-kiadás bontásban
 • Kategóriánkénti összesítés sávdiagramokkal
+• Keresés a tételek között – például: mennyit költöttél idén a Tescóban?
 • Havi keret, és ha kell, külön keret kategóriánként – jelez, mielőtt elfogy
 • Ismétlődő tételek, amelyek maguktól létrejönnek
 • Több pénznem kezelése kézzel megadott árfolyammal

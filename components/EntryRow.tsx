@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { categoryOf } from '../lib/categories';
-import { formatDayShort, formatHuf } from '../lib/format';
+import { formatDateObj, formatDayShort, formatHuf } from '../lib/format';
 import { BASE_CURRENCY, formatMoney, toBase } from '../lib/money';
 import { useApp, useThemedStyles } from '../lib/store';
 import type { Theme } from '../lib/theme';
@@ -16,7 +16,14 @@ import { Card } from './Card';
  * A törlőgomb saját `Pressable`, ezért a rá érkező koppintás nem
  * jut el a külső, szerkesztésre navigáló felülethez.
  */
-export function EntryRow({ entry }: { entry: Entry }) {
+export function EntryRow({
+  entry,
+  showYear = false,
+}: {
+  entry: Entry;
+  /** Több év tételei között (keresésnél) a dátum évvel együtt kell. */
+  showYear?: boolean;
+}) {
   const { removeEntry, settings, theme } = useApp();
   const styles = useThemedStyles(makeStyles);
   const router = useRouter();
@@ -42,7 +49,7 @@ export function EntryRow({ entry }: { entry: Entry }) {
         <View style={styles.flex}>
           <Text style={styles.title}>{cat.name}</Text>
           <Text style={styles.meta} numberOfLines={1}>
-            {formatDayShort(entry.date)}
+            {showYear ? formatDateObj(new Date(entry.date)) : formatDayShort(entry.date)}
             {entry.note ? ` · ${entry.note}` : ''}
             {entry.recurringId ? ' · 🔁' : ''}
           </Text>
