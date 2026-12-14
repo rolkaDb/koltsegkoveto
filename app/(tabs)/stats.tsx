@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { useApp, useThemedStyles } from '../../lib/store';
@@ -8,33 +9,51 @@ import { EmptyState } from '../../components/EmptyState';
 import { IncomeExpenseChart } from '../../components/IncomeExpenseChart';
 import { MonthNav } from '../../components/MonthNav';
 import { Screen } from '../../components/Screen';
+import { Segmented } from '../../components/Segmented';
+import { YearOverview } from '../../components/YearOverview';
+
+type View = 'month' | 'year';
 
 export default function StatsScreen() {
   const { byCategory } = useApp();
   const styles = useThemedStyles(makeStyles);
+  const [view, setView] = useState<View>('month');
 
   return (
     <Screen title="Statisztika">
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        <MonthNav />
-        <BalanceHeader />
-        <IncomeExpenseChart />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Segmented<View>
+          value={view}
+          onChange={setView}
+          style={styles.switch}
+          options={[
+            { value: 'month', label: 'Havi' },
+            { value: 'year', label: 'Éves' },
+          ]}
+        />
 
-        {byCategory.length === 0 ? (
-          <EmptyState
-            icon="📊"
-            title="Nincs mit összegezni"
-            text="Rögzíts néhány kiadást, és itt látod, mire megy el a pénz."
-          />
+        {view === 'year' ? (
+          <YearOverview />
         ) : (
           <>
-            <Text style={styles.sectionLabel}>A kiadások megoszlása</Text>
-            {byCategory.map((item) => (
-              <CategoryBar key={item.name} item={item} />
-            ))}
+            <MonthNav />
+            <BalanceHeader />
+            <IncomeExpenseChart />
+
+            {byCategory.length === 0 ? (
+              <EmptyState
+                icon="📊"
+                title="Nincs mit összegezni"
+                text="Rögzíts néhány kiadást, és itt látod, mire megy el a pénz."
+              />
+            ) : (
+              <>
+                <Text style={styles.sectionLabel}>A kiadások megoszlása</Text>
+                {byCategory.map((item) => (
+                  <CategoryBar key={item.name} item={item} />
+                ))}
+              </>
+            )}
           </>
         )}
       </ScrollView>
@@ -46,6 +65,11 @@ const makeStyles = (t: Theme) =>
   StyleSheet.create({
     content: {
       paddingBottom: 32,
+    },
+    switch: {
+      marginHorizontal: t.gap,
+      marginTop: 4,
+      marginBottom: 12,
     },
     sectionLabel: {
       fontSize: 12,

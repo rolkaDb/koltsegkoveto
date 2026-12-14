@@ -57,7 +57,8 @@ az egész folyamat újraindulhat.
 
 Ha van kedved kipróbálni:
 • vegyél fel pár kiadást és bevételt
-• nézd meg a Statisztika fület
+• nézd meg a Statisztika fület, a havi és az éves nézetet is
+• keress rá valamire a Tételek fülön, és próbáld ki a táblázatos mentést a Profilon
 • a Profilon állíts be havi keretet és kategóriánkénti keretet, és váltogasd a színeket
 
 Bármi furcsát látsz — elcsúszik valami, nem indul el, nem érthető egy

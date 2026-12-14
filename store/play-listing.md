@@ -43,6 +43,7 @@ MIT TUD
   dátummal
 • Havi egyenleg, bevétel-kiadás bontásban
 • Kategóriánkénti összesítés sávdiagramokkal
+• Éves összesítő: havi oszlopok, átlagos havi kiadás, összevetés az előző évvel
 • Keresés a tételek között – például: mennyit költöttél idén a Tescóban?
 • Havi keret, és ha kell, külön keret kategóriánként – jelez, mielőtt elfogy
 • Ismétlődő tételek, amelyek maguktól létrejönnek
@@ -65,7 +66,8 @@ hirdetés, nincs követés.
 A Profil képernyőn bármikor mentést készíthetsz: az alkalmazás egy fájlba írja
 az összes adatodat, amit oda teszel, ahova szeretnél — a telefon tárhelyére,
 e-mailbe, felhőbe. Ugyanezt a fájlt bármikor visszatöltheted, akár egy másik
-készüléken.
+készüléken. A tételeidet táblázatba (CSV) is kimentheted, hogy Excelben vagy
+Google Táblázatokban tovább számolj velük.
 
 Adatvédelmi tájékoztató:
 https://rolkadb.github.io/koltsegveto-adatvedelem/

@@ -13,6 +13,7 @@ import type { Theme } from '../../lib/theme';
 import { AppearancePanel } from '../../components/AppearancePanel';
 import { BackupPanel } from '../../components/BackupPanel';
 import { BudgetSetting } from '../../components/BudgetSetting';
+import { CsvExportPanel } from '../../components/CsvExportPanel';
 import { Card } from '../../components/Card';
 import { Screen } from '../../components/Screen';
 
@@ -113,6 +114,7 @@ export default function ProfileScreen() {
 
         <BudgetSetting />
         <BackupPanel />
+        <CsvExportPanel />
         <AppearancePanel />
       </ScrollView>
       </KeyboardAvoidingView>
