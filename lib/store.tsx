@@ -10,6 +10,7 @@ import {
 } from 'react';
 
 import type { BackupData } from './backup';
+import { categoryBudgetStatus, type CategoryBudgetStatus } from './budget';
 import { currentMonth, dayKey, dayKeyOf, isInMonth } from './format';
 import {
   DEFAULT_APPEARANCE,
@@ -60,6 +61,8 @@ type AppState = {
 
   settings: Settings;
   setMonthlyBudget: (value: number | null) => void;
+  /** Egy kategória havi kerete; `null` törli. */
+  setCategoryBudget: (category: string, value: number | null) => void;
   addCurrency: (code: string, rate: number) => void;
   updateCurrencyRate: (code: string, rate: number) => void;
   removeCurrency: (code: string) => void;
@@ -71,6 +74,8 @@ type AppState = {
   spent: number;
   balance: number;
   byCategory: CategorySum[];
+  /** A kerettel rendelkező kategóriák állapota a nézett hónapban, a legszorultabb elöl. */
+  categoryBudgets: CategoryBudgetStatus[];
 
   streak: Streak;
   todayHasEntry: boolean;
@@ -275,6 +280,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSettings((prev) => ({ ...prev, monthlyBudget }));
   }, []);
 
+  const setCategoryBudget = useCallback((category: string, value: number | null) => {
+    setSettings((prev) => {
+      const next = { ...prev.categoryBudgets };
+      if (value === null || !(value > 0)) delete next[category];
+      else next[category] = Math.round(value);
+      return { ...prev, categoryBudgets: next };
+    });
+  }, []);
+
   const addCurrency = useCallback((code: string, rate: number) => {
     setSettings((prev) =>
       prev.currencies.some((c) => c.code === code)
@@ -360,6 +374,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })).sort((a, b) => b.sum - a.sum);
   }, [monthEntries, spent, settings.currencies]);
 
+  const categoryBudgets = useMemo(
+    () => categoryBudgetStatus(byCategory, settings.categoryBudgets),
+    [byCategory, settings.categoryBudgets]
+  );
+
   /**
    * Egy nap akkor "aktív", ha van rajta tétel, vagy költésmentesnek jelölted.
    * Ebből számoljuk a sorozatot.
@@ -396,12 +415,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     spent,
     balance: income - spent,
     byCategory,
+    categoryBudgets,
     recurring,
     addRecurring,
     removeRecurring,
     restoreBackup,
     settings,
     setMonthlyBudget,
+    setCategoryBudget,
     addCurrency,
     updateCurrencyRate,
     removeCurrency,

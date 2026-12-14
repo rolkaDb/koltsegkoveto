@@ -58,7 +58,7 @@ az egész folyamat újraindulhat.
 Ha van kedved kipróbálni:
 • vegyél fel pár kiadást és bevételt
 • nézd meg a Statisztika fület
-• a Profilon állíts be havi keretet, és váltogasd a színeket
+• a Profilon állíts be havi keretet és kategóriánkénti keretet, és váltogasd a színeket
 
 Bármi furcsát látsz — elcsúszik valami, nem indul el, nem érthető egy
 felirat —, írd meg nyugodtan. Pont ezért van a teszt.

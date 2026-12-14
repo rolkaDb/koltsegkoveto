@@ -5,6 +5,7 @@ import { useApp, useThemedStyles } from '../../lib/store';
 import type { Theme } from '../../lib/theme';
 import { BalanceHeader } from '../../components/BalanceHeader';
 import { BudgetCard } from '../../components/BudgetCard';
+import { CategoryBudgetCard } from '../../components/CategoryBudgetCard';
 import { EntryForm } from '../../components/EntryForm';
 import { EntryRow } from '../../components/EntryRow';
 import { GrowthCard } from '../../components/GrowthCard';
@@ -43,6 +44,7 @@ export default function HomeScreen() {
           <StreakCard />
           <GrowthCard />
           <BudgetCard />
+          <CategoryBudgetCard />
           <EntryForm />
 
           {recent.length > 0 && (

@@ -22,6 +22,7 @@ export default function ProfileScreen() {
   const router = useRouter();
 
   const incomeCount = entries.filter((e) => e.kind === 'income').length;
+  const budgetCount = Object.keys(settings.categoryBudgets).length;
   const expenseCount = entries.length - incomeCount;
 
   return (
@@ -68,6 +69,24 @@ export default function ProfileScreen() {
                 {recurring.length === 0
                   ? 'Előfizetések, bérleti díj'
                   : `${recurring.length} beállítva`}
+              </Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </Card>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.push('/category-budgets')}
+          style={({ pressed }) => [styles.linkWrap, pressed && styles.pressed]}
+        >
+          <Card style={styles.linkCard}>
+            <Text style={styles.linkIcon}>🎯</Text>
+            <View style={styles.flex}>
+              <Text style={styles.linkTitle}>Keret kategóriánként</Text>
+              <Text style={styles.linkSub}>
+                {budgetCount === 0
+                  ? 'Például élelmiszerre, szórakozásra'
+                  : `${budgetCount} kategóriának van kerete`}
               </Text>
             </View>
             <Text style={styles.chevron}>›</Text>

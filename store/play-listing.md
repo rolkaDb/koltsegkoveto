@@ -43,7 +43,7 @@ MIT TUD
   dátummal
 • Havi egyenleg, bevétel-kiadás bontásban
 • Kategóriánkénti összesítés sávdiagramokkal
-• Havi keret haladásjelzővel
+• Havi keret, és ha kell, külön keret kategóriánként – jelez, mielőtt elfogy
 • Ismétlődő tételek, amelyek maguktól létrejönnek
 • Több pénznem kezelése kézzel megadott árfolyammal
 • Nyolc színvilág és három háttérerősség

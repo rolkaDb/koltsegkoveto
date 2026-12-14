@@ -10,7 +10,7 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript · expo-router
 
 - Income and expense entries, with categories
 - Monthly balance and a per-category breakdown with charts
-- A monthly budget
+- A monthly budget, plus optional limits per category (warns at 80%)
 - Recurring entries (rent, subscriptions) generated automatically
 - Several currencies
 - Export and restore through a single JSON file

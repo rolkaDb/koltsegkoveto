@@ -4,6 +4,7 @@ import { BASE_CURRENCY, isValidCode, type Currency } from './money';
 import type { Entry, EntryKind, MonthRef, Recurring } from './types';
 import type { Intensity } from './theme';
 import { DEFAULT_PALETTE } from './theme';
+import { normalizeCategoryBudgets } from './budget';
 
 const ENTRIES_KEY = 'koltsegkoveto.expenses.v1';
 const APPEARANCE_KEY = 'koltsegkoveto.appearance.v1';
@@ -20,6 +21,11 @@ export const DEFAULT_APPEARANCE: Appearance = {
 export type Settings = {
   /** Havi költési keret forintban. `null` = nincs beállítva. */
   monthlyBudget: number | null;
+  /**
+   * Kategóriánkénti havi keret forintban, kategórianév szerint. Csak a
+   * beállított kategóriák szerepelnek benne; üres objektum = nincs ilyen keret.
+   */
+  categoryBudgets: Record<string, number>;
   /** Napkulcsok ("2026-08-11"), amiket költésmentesnek jelöltél. */
   noSpendDays: string[];
   /** A HUF mellett használható pénznemek, árfolyammal. */
@@ -28,6 +34,7 @@ export type Settings = {
 
 export const DEFAULT_SETTINGS: Settings = {
   monthlyBudget: null,
+  categoryBudgets: {},
   noSpendDays: [],
   currencies: [],
 };
@@ -184,6 +191,8 @@ export function normalizeSettings(parsed: unknown): Settings {
 
   return {
     monthlyBudget: Number.isFinite(budget) && budget > 0 ? budget : null,
+    // A régi mentésekben nincs ilyen mező: azok üres kerettel töltődnek be.
+    categoryBudgets: normalizeCategoryBudgets(s.categoryBudgets),
     noSpendDays: Array.isArray(s.noSpendDays)
       ? s.noSpendDays.filter((d: unknown): d is string => typeof d === 'string')
       : [],
