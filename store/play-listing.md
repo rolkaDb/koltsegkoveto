@@ -69,6 +69,10 @@ e-mailbe, felhőbe. Ugyanezt a fájlt bármikor visszatöltheted, akár egy más
 készüléken. A tételeidet táblázatba (CSV) is kimentheted, hogy Excelben vagy
 Google Táblázatokban tovább számolj velük.
 
+Ha szeretnéd, alkalmazászárat is bekapcsolhatsz: megnyitáskor a telefon
+ujjlenyomatát, arcfelismerését vagy PIN-kódját kéri, így más nem látja a
+költéseidet.
+
 Adatvédelmi tájékoztató:
 https://rolkadb.github.io/koltsegveto-adatvedelem/
 ```
@@ -120,8 +124,14 @@ ki kell tölteni, akkor is, ha nincs pénzügyi funkció. Személyes fejlesztői
 fiókkal is kiadható (szervezeti fiók csak pl. hitelappokhoz kell).
 
 **Engedélyek:** a végleges manifestben csak `INTERNET` (a React Native
-alapból kéri, hívást nem indít az app) és `VIBRATE`. Tároló- és
-fedőablak-engedély tiltva.
+alapból kéri, hívást nem indít az app), `VIBRATE`, valamint az
+alkalmazászárhoz `USE_BIOMETRIC` és `USE_FINGERPRINT`. Tároló-, médiaolvasó-
+(`READ_MEDIA_IMAGES`, az expo-screen-capture hozná) és fedőablak-engedély
+tiltva.
+
+**Adatbiztonság és a zár:** az azonosítást az Android végzi, az app csak a
+sikeres/sikertelen eredményt kapja, biometrikus adatot nem lát és nem tárol –
+az adatbiztonsági űrlap válaszai („nem gyűjt adatot”) változatlanok.
 
 ## Képanyag
 

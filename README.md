@@ -16,12 +16,13 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript · expo-router
 - Several currencies
 - Export and restore through a single JSON file
 - Spreadsheet export (CSV, semicolon-separated, for Hungarian Excel)
+- Optional app lock with the phone's own fingerprint, face or screen-lock PIN
 
 ## The design decision behind it
 
 **The app makes no network calls at all.** Not one. There is no account, no
-analytics, no advertising. Data lives in `AsyncStorage` under four keys: entries,
-recurring rules, settings and appearance.
+analytics, no advertising. Data lives in `AsyncStorage` under five keys: entries,
+recurring rules, settings, appearance and the app lock switch.
 
 This is not a feature written on a list, it is the architecture. Because of it,
 every answer on Google Play's data safety form is "no data collected". There is

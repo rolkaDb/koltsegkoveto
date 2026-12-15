@@ -16,14 +16,14 @@ másolat belőle** — két példány idővel szétcsúszna.
 
 Expo SDK 54 · React Native 0.81 · React 19 · TypeScript · expo-router
 
-Az adatok `AsyncStorage`-ban élnek, négy kulcs alatt: tételek, ismétlődő
-szabályok, beállítások, megjelenés. Az alkalmazás **egyetlen hálózati hívást sem
+Az adatok `AsyncStorage`-ban élnek, öt kulcs alatt: tételek, ismétlődő
+szabályok, beállítások, megjelenés, alkalmazászár. Az alkalmazás **egyetlen hálózati hívást sem
 tartalmaz**.
 
 ## Parancsok
 
 ```
-npm test            # 66 teszt a lib/ tiszta függvényeire
+npm test            # 131 teszt a lib/ tiszta függvényeire
 npm run typecheck   # tsc --noEmit
 npx expo start      # fejlesztői szerver
 ```

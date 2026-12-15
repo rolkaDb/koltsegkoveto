@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Stack } from 'expo-router';
@@ -11,6 +11,7 @@ import {
 } from '@expo-google-fonts/playfair-display';
 
 import { AppProvider, useApp } from '../lib/store';
+import { AppLockGate, AppLockProvider, useAppLock } from '../components/AppLock';
 
 /**
  * A gyökér elrendezés. Itt töltjük be a betűket, és itt kerül fel
@@ -26,9 +27,11 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider>
-        <Gate fontsLoaded={fontsLoaded}>
-          <Stack screenOptions={{ headerShown: false }} />
-        </Gate>
+        <AppLockProvider>
+          <Gate fontsLoaded={fontsLoaded}>
+            <Stack screenOptions={{ headerShown: false }} />
+          </Gate>
+        </AppLockProvider>
       </AppProvider>
     </SafeAreaProvider>
   );
@@ -46,8 +49,10 @@ function Gate({
   children: ReactNode;
 }) {
   const { loaded, theme } = useApp();
+  // A zár beállítása előtt semmit nem mutatunk, hogy ne villanjon fel a tartalom.
+  const { ready: lockReady } = useAppLock();
 
-  if (!fontsLoaded || !loaded) {
+  if (!fontsLoaded || !loaded || !lockReady) {
     return (
       <LinearGradient colors={theme.gradient} style={styles.center}>
         <ActivityIndicator size="large" color={theme.accent} />
@@ -55,11 +60,10 @@ function Gate({
     );
   }
 
-  return <View style={styles.flex}>{children}</View>;
+  return <AppLockGate>{children}</AppLockGate>;
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
   center: {
     flex: 1,
     alignItems: 'center',

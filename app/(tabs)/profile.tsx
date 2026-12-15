@@ -11,6 +11,7 @@ import { useRouter } from 'expo-router';
 import { useApp, useThemedStyles } from '../../lib/store';
 import type { Theme } from '../../lib/theme';
 import { AppearancePanel } from '../../components/AppearancePanel';
+import { AppLockPanel } from '../../components/AppLockPanel';
 import { BackupPanel } from '../../components/BackupPanel';
 import { BudgetSetting } from '../../components/BudgetSetting';
 import { CsvExportPanel } from '../../components/CsvExportPanel';
@@ -115,6 +116,7 @@ export default function ProfileScreen() {
         <BudgetSetting />
         <BackupPanel />
         <CsvExportPanel />
+        <AppLockPanel />
         <AppearancePanel />
       </ScrollView>
       </KeyboardAvoidingView>
