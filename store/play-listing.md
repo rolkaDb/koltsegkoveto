@@ -77,6 +77,27 @@ Adatvédelmi tájékoztató:
 https://rolkadb.github.io/koltsegveto-adatvedelem/
 ```
 
+## Újdonságok (kiadási megjegyzés)
+
+*(max. 500 karakter; most 415.)* Az első zárt tesztkiadáshoz (versionCode 4). A Play
+Console-ban a kiadás létrehozásakor a „Kiadási megjegyzések” mezőbe kell
+másolni, a nyelvi címkékkel együtt. A következő kiadásoknál ezt a szöveget a
+változásokra kell cserélni.
+
+```
+<hu-HU>
+Az első tesztverzió – köszönöm, hogy kipróbálod!
+• Kiadások és bevételek kategóriákkal, keresés a tételek között
+• Havi keret, kategóriánként is
+• Statisztika havi és éves nézetben
+• Ismétlődő tételek, több pénznem
+• Mentés fájlba, kimentés Excel-táblázatba
+• Alkalmazászár ujjlenyomattal
+Minden adat a telefonodon marad, az app nem küld adatot sehova.
+Hibát vagy furcsaságot a rolkadb.apps@gmail.com címre írhatsz.
+</hu-HU>
+```
+
 ---
 
 ## Kategória és besorolás
