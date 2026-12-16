@@ -5,6 +5,7 @@ import type { Entry, EntryKind, MonthRef, Recurring } from './types';
 import type { Intensity } from './theme';
 import { DEFAULT_PALETTE } from './theme';
 import { normalizeCategoryBudgets } from './budget';
+import { normalizeGoals, type Goal } from './goals';
 
 const ENTRIES_KEY = 'koltsegkoveto.expenses.v1';
 const APPEARANCE_KEY = 'koltsegkoveto.appearance.v1';
@@ -30,6 +31,8 @@ export type Settings = {
   noSpendDays: string[];
   /** A HUF mellett használható pénznemek, árfolyammal. */
   currencies: Currency[];
+  /** Megtakarítási célok, a felvétel sorrendjében. */
+  goals: Goal[];
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -37,6 +40,7 @@ export const DEFAULT_SETTINGS: Settings = {
   categoryBudgets: {},
   noSpendDays: [],
   currencies: [],
+  goals: [],
 };
 
 /**
@@ -197,6 +201,8 @@ export function normalizeSettings(parsed: unknown): Settings {
       ? s.noSpendDays.filter((d: unknown): d is string => typeof d === 'string')
       : [],
     currencies,
+    // A régi mentésekben nincs ilyen mező: azok cél nélkül töltődnek be.
+    goals: normalizeGoals(s.goals),
   };
 }
 

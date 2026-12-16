@@ -60,6 +60,7 @@ Ha van kedved kipróbálni:
 • nézd meg a Statisztika fület, a havi és az éves nézetet is
 • keress rá valamire a Tételek fülön, és próbáld ki a táblázatos mentést a Profilon
 • a Profilon állíts be havi keretet és kategóriánkénti keretet, és váltogasd a színeket
+• a Profilon vegyél fel egy megtakarítási célt határidővel, és tegyél félre rá egy összeget
 • kapcsold be az alkalmazászárat, tedd egy percre a háttérbe az appot, és nézd meg, újra kéri-e
 
 Bármi furcsát látsz — elcsúszik valami, nem indul el, nem érthető egy

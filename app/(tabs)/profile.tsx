@@ -96,6 +96,24 @@ export default function ProfileScreen() {
         </Pressable>
 
         <Pressable
+          onPress={() => router.push('/goals')}
+          style={({ pressed }) => [styles.linkWrap, pressed && styles.pressed]}
+        >
+          <Card style={styles.linkCard}>
+            <Text style={styles.linkIcon}>🐷</Text>
+            <View style={styles.flex}>
+              <Text style={styles.linkTitle}>Megtakarítási célok</Text>
+              <Text style={styles.linkSub}>
+                {settings.goals.length === 0
+                  ? 'Például nyaralásra, új telefonra'
+                  : `${settings.goals.length} cél`}
+              </Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </Card>
+        </Pressable>
+
+        <Pressable
           onPress={() => router.push('/currencies')}
           style={({ pressed }) => [styles.linkWrap, pressed && styles.pressed]}
         >

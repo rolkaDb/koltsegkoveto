@@ -11,6 +11,7 @@ import {
 
 import type { BackupData } from './backup';
 import { categoryBudgetStatus, type CategoryBudgetStatus } from './budget';
+import { applyDeposit, type Goal } from './goals';
 import { currentMonth, dayKey, dayKeyOf, isInMonth } from './format';
 import {
   DEFAULT_APPEARANCE,
@@ -68,6 +69,11 @@ type AppState = {
   removeCurrency: (code: string) => void;
   /** A mai napot költésmentesnek jelöli, vagy visszavonja a jelölést. */
   toggleNoSpendToday: () => void;
+
+  addGoal: (input: Omit<Goal, 'id' | 'saved'>) => void;
+  removeGoal: (id: string) => void;
+  /** Félretett összeg növelése (pozitív) vagy csökkentése (negatív). */
+  depositToGoal: (id: string, amount: number) => void;
 
   monthEntries: Entry[];
   income: number;
@@ -322,6 +328,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const addGoal = useCallback((input: Omit<Goal, 'id' | 'saved'>) => {
+    setSettings((prev) => ({
+      ...prev,
+      goals: [
+        ...prev.goals,
+        { ...input, name: input.name.trim(), target: Math.round(input.target), saved: 0, id: Date.now().toString() },
+      ],
+    }));
+  }, []);
+
+  const removeGoal = useCallback((id: string) => {
+    setSettings((prev) => ({ ...prev, goals: prev.goals.filter((g) => g.id !== id) }));
+  }, []);
+
+  const depositToGoal = useCallback((id: string, amount: number) => {
+    setSettings((prev) => ({
+      ...prev,
+      goals: prev.goals.map((g) => (g.id === id ? applyDeposit(g, amount) : g)),
+    }));
+  }, []);
+
   const theme = useMemo(
     () => buildTheme(appearance.palette, appearance.intensity),
     [appearance.palette, appearance.intensity]
@@ -427,6 +454,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     updateCurrencyRate,
     removeCurrency,
     toggleNoSpendToday,
+    addGoal,
+    removeGoal,
+    depositToGoal,
     streak,
     todayHasEntry,
     todayNoSpend,

@@ -23,7 +23,7 @@ tartalmaz**.
 ## Parancsok
 
 ```
-npm test            # 131 teszt a lib/ tiszta függvényeire
+npm test            # 144 teszt a lib/ tiszta függvényeire
 npm run typecheck   # tsc --noEmit
 npx expo start      # fejlesztői szerver
 ```

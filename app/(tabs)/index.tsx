@@ -8,6 +8,7 @@ import { BudgetCard } from '../../components/BudgetCard';
 import { CategoryBudgetCard } from '../../components/CategoryBudgetCard';
 import { EntryForm } from '../../components/EntryForm';
 import { EntryRow } from '../../components/EntryRow';
+import { GoalsCard } from '../../components/GoalsCard';
 import { GrowthCard } from '../../components/GrowthCard';
 import { MonthNav } from '../../components/MonthNav';
 import { Screen } from '../../components/Screen';
@@ -45,6 +46,7 @@ export default function HomeScreen() {
           <GrowthCard />
           <BudgetCard />
           <CategoryBudgetCard />
+          <GoalsCard />
           <EntryForm />
 
           {recent.length > 0 && (

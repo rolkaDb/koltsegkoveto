@@ -12,6 +12,7 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript · expo-router
 - Monthly balance and a per-category breakdown with charts
 - A yearly overview: month-by-month bars, average monthly spending compared with the previous year, top categories
 - A monthly budget, plus optional limits per category (warns at 80%)
+- Savings goals with an optional deadline, showing how much to put aside each month
 - Recurring entries (rent, subscriptions) generated automatically
 - Several currencies
 - Export and restore through a single JSON file
@@ -57,7 +58,7 @@ npx expo start
 ```
 
 ```bash
-npm test            # 66 tests over the pure functions in lib/
+npm test            # 144 tests over the pure functions in lib/
 npm run typecheck   # tsc --noEmit
 ```
 

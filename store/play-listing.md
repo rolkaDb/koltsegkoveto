@@ -46,6 +46,7 @@ MIT TUD
 • Éves összesítő: havi oszlopok, átlagos havi kiadás, összevetés az előző évvel
 • Keresés a tételek között – például: mennyit költöttél idén a Tescóban?
 • Havi keret, és ha kell, külön keret kategóriánként – jelez, mielőtt elfogy
+• Megtakarítási célok: mennyit kell havonta félretenni, hogy határidőre meglegyen
 • Ismétlődő tételek, amelyek maguktól létrejönnek
 • Több pénznem kezelése kézzel megadott árfolyammal
 • Nyolc színvilág és három háttérerősség
@@ -79,7 +80,7 @@ https://rolkadb.github.io/koltsegveto-adatvedelem/
 
 ## Újdonságok (kiadási megjegyzés)
 
-*(max. 500 karakter; most 415.)* Az első zárt tesztkiadáshoz (versionCode 4). A Play
+*(max. 500 karakter; most 449.)* Az első zárt tesztkiadáshoz (versionCode 4). A Play
 Console-ban a kiadás létrehozásakor a „Kiadási megjegyzések” mezőbe kell
 másolni, a nyelvi címkékkel együtt. A következő kiadásoknál ezt a szöveget a
 változásokra kell cserélni.
@@ -89,6 +90,7 @@ változásokra kell cserélni.
 Az első tesztverzió – köszönöm, hogy kipróbálod!
 • Kiadások és bevételek kategóriákkal, keresés a tételek között
 • Havi keret, kategóriánként is
+• Megtakarítási célok határidővel
 • Statisztika havi és éves nézetben
 • Ismétlődő tételek, több pénznem
 • Mentés fájlba, kimentés Excel-táblázatba
