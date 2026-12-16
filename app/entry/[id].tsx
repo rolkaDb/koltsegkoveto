@@ -175,6 +175,7 @@ export default function EditEntryScreen() {
                 {isIncome ? '+' : '−'}
               </Text>
               <TextInput
+                accessibilityLabel="Összeg"
                 style={styles.amountInput}
                 value={amount}
                 onChangeText={setAmount}
@@ -200,6 +201,8 @@ export default function EditEntryScreen() {
                     <Pressable
                       key={code}
                       onPress={() => setCurrency(code)}
+                      accessibilityRole="radio"
+                      accessibilityState={{ selected }}
                       style={({ pressed }) => [
                         styles.codeChip,
                         { backgroundColor: selected ? actionColor : theme.fill },
@@ -227,6 +230,9 @@ export default function EditEntryScreen() {
                   <Pressable
                     key={c.name}
                     onPress={() => setCategory(c.name)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={c.name}
                     style={({ pressed }) => [
                       styles.chip,
                       { backgroundColor: selected ? actionColor : tint },
@@ -245,6 +251,7 @@ export default function EditEntryScreen() {
             <View style={styles.fieldRow}>
               <Text style={styles.fieldLabel}>Megjegyzés</Text>
               <TextInput
+                accessibilityLabel="Megjegyzés"
                 style={styles.noteInput}
                 value={note}
                 onChangeText={setNote}
@@ -268,7 +275,12 @@ export default function EditEntryScreen() {
                   onChange={(_, picked) => picked && setDate(picked)}
                 />
               ) : (
-                <Pressable onPress={() => setShowPicker(true)} hitSlop={8}>
+                <Pressable
+                  onPress={() => setShowPicker(true)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Dátum: ${formatDateObj(date)}. Koppintásra módosítható.`}
+                >
                   <Text style={[styles.dateValue, { color: actionColor }]}>
                     {formatDateObj(date)}
                   </Text>
@@ -291,6 +303,8 @@ export default function EditEntryScreen() {
             <Pressable
               onPress={save}
               disabled={!changed}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: !changed }}
               style={({ pressed }) => [
                 styles.saveButton,
                 { backgroundColor: changed ? actionColor : theme.fill },

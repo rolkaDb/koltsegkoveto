@@ -100,6 +100,7 @@ export function EntryForm() {
           {isIncome ? '+' : '−'}
         </Text>
         <TextInput
+          accessibilityLabel="Összeg"
           style={styles.amountInput}
           value={amount}
           onChangeText={setAmount}
@@ -126,6 +127,8 @@ export function EntryForm() {
               <Pressable
                 key={code}
                 onPress={() => setCurrency(code)}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
                 style={({ pressed }) => [
                   styles.codeChip,
                   { backgroundColor: selected ? actionColor : theme.fill },
@@ -153,6 +156,9 @@ export function EntryForm() {
             <Pressable
               key={c.name}
               onPress={() => setCategory(c.name)}
+              accessibilityRole="radio"
+              accessibilityState={{ selected }}
+              accessibilityLabel={c.name}
               style={({ pressed }) => [
                 styles.chip,
                 { backgroundColor: selected ? actionColor : tint },
@@ -171,6 +177,7 @@ export function EntryForm() {
       <View style={styles.fieldRow}>
         <Text style={styles.fieldLabel}>Megjegyzés</Text>
         <TextInput
+          accessibilityLabel="Megjegyzés"
           style={styles.noteInput}
           value={note}
           onChangeText={setNote}
@@ -195,7 +202,12 @@ export function EntryForm() {
             onChange={(_, picked) => picked && setDate(picked)}
           />
         ) : (
-          <Pressable onPress={() => setShowPicker(true)} hitSlop={8}>
+          <Pressable
+            onPress={() => setShowPicker(true)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={`Dátum: ${formatDateObj(date)}. Koppintásra módosítható.`}
+          >
             <Text style={[styles.dateValue, { color: actionColor }]}>
               {formatDateObj(date)}
             </Text>
@@ -219,6 +231,8 @@ export function EntryForm() {
       <Pressable
         onPress={submit}
         disabled={!canAdd}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: !canAdd }}
         style={({ pressed }) => [
           styles.addButton,
           { backgroundColor: canAdd ? actionColor : theme.fill },

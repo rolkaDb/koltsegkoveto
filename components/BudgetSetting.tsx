@@ -34,6 +34,7 @@ export function BudgetSetting() {
       <Card style={styles.card}>
         <View style={styles.inputRow}>
           <TextInput
+            accessibilityLabel="Havi keret forintban"
             style={styles.input}
             value={draft}
             onChangeText={setDraft}

@@ -36,10 +36,30 @@ export function EntryRow({
   // Sötét témán a pasztell buborékok elvesznének, ezért ott semlegesre váltunk.
   const bubbleTint = theme.dark ? theme.fill : cat.tint;
 
+  // Képernyőolvasónak egyetlen mondat. A × gomb a sorba van ágyazva, így
+  // TalkBackkel külön nem érhető el: a törlés egyéni műveletként jön.
+  const spoken = [
+    cat.name,
+    `${isIncome ? 'bevétel' : 'kiadás'} ${formatMoney(entry.amount, code)}`,
+    isForeign ? `körülbelül ${formatHuf(toBase(entry.amount, code, settings.currencies))}` : null,
+    showYear ? formatDateObj(new Date(entry.date)) : formatDayShort(entry.date),
+    entry.note || null,
+    entry.recurringId ? 'ismétlődő' : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
+
   return (
     <Pressable
       onPress={() => router.push(`/entry/${entry.id}`)}
       style={({ pressed }) => [styles.wrap, pressed && styles.pressed]}
+      accessibilityRole="button"
+      accessibilityLabel={spoken}
+      accessibilityHint="Megnyitás szerkesztésre"
+      accessibilityActions={[{ name: 'delete', label: 'Törlés' }]}
+      onAccessibilityAction={(event) => {
+        if (event.nativeEvent.actionName === 'delete') removeEntry(entry.id);
+      }}
     >
       <Card style={styles.row}>
         <View style={[styles.bubble, { backgroundColor: bubbleTint }]}>
@@ -72,6 +92,8 @@ export function EntryRow({
         <Pressable
           onPress={() => removeEntry(entry.id)}
           hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Tétel törlése"
           style={({ pressed }) => [styles.delete, pressed && styles.pressed]}
         >
           <Text style={styles.deleteText}>×</Text>

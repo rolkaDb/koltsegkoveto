@@ -130,6 +130,8 @@ export default function RecurringScreen() {
                   <Pressable
                     onPress={() => removeRecurring(rule.id)}
                     hitSlop={12}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${cat.name}, ${ruleIncome ? 'bevétel' : 'kiadás'} ${formatHuf(rule.amount)}: ismétlődés törlése`}
                     style={({ pressed }) => [styles.delete, pressed && styles.pressed]}
                   >
                     <Text style={styles.deleteText}>×</Text>
@@ -157,6 +159,7 @@ export default function RecurringScreen() {
                 {isIncome ? '+' : '−'}
               </Text>
               <TextInput
+                accessibilityLabel="Összeg"
                 style={styles.amountInput}
                 value={amount}
                 onChangeText={setAmount}
@@ -180,6 +183,9 @@ export default function RecurringScreen() {
                   <Pressable
                     key={c.name}
                     onPress={() => setCategory(c.name)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={c.name}
                     style={({ pressed }) => [
                       styles.chip,
                       { backgroundColor: selected ? actionColor : tint },
@@ -208,6 +214,9 @@ export default function RecurringScreen() {
                   <Pressable
                     key={d}
                     onPress={() => setDay(d)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={`A hónap ${d}. napja`}
                     style={({ pressed }) => [
                       styles.dayChip,
                       { backgroundColor: selected ? actionColor : theme.fill },
@@ -225,6 +234,7 @@ export default function RecurringScreen() {
             <View style={styles.fieldRow}>
               <Text style={styles.fieldLabel}>Megjegyzés</Text>
               <TextInput
+                accessibilityLabel="Megjegyzés"
                 style={styles.noteInput}
                 value={note}
                 onChangeText={setNote}
@@ -238,6 +248,8 @@ export default function RecurringScreen() {
             <Pressable
               onPress={submit}
               disabled={!canAdd}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: !canAdd }}
               style={({ pressed }) => [
                 styles.addButton,
                 { backgroundColor: canAdd ? actionColor : theme.fill },

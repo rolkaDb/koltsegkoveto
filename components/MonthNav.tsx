@@ -18,18 +18,27 @@ export function MonthNav() {
       <Pressable
         onPress={() => setMonth(shiftMonth(month, -1))}
         hitSlop={14}
+        accessibilityRole="button"
+        accessibilityLabel="Előző hónap"
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       >
         <Text style={styles.arrow}>‹</Text>
       </Pressable>
 
-      <Pressable onPress={() => setMonth(currentMonth())} hitSlop={10}>
+      <Pressable
+        onPress={() => setMonth(currentMonth())}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel={`${monthTitle(month)}. Koppintásra az aktuális hónap.`}
+      >
         <Text style={styles.label}>{monthTitle(month)}</Text>
       </Pressable>
 
       <Pressable
         onPress={() => setMonth(shiftMonth(month, 1))}
         hitSlop={14}
+        accessibilityRole="button"
+        accessibilityLabel="Következő hónap"
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       >
         <Text style={styles.arrow}>›</Text>

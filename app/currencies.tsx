@@ -120,6 +120,7 @@ export default function CurrenciesScreen() {
             <View style={styles.field}>
               <Text style={styles.fieldLabel}>Kód (ISO 4217)</Text>
               <TextInput
+                accessibilityLabel="Pénznem kódja"
                 style={styles.codeInput}
                 value={code}
                 onChangeText={setCode}
@@ -135,6 +136,7 @@ export default function CurrenciesScreen() {
             <View style={styles.field}>
               <Text style={styles.fieldLabel}>1 egység hány forint</Text>
               <TextInput
+                accessibilityLabel="1 egység hány forint"
                 style={styles.rateInput}
                 value={rate}
                 onChangeText={setRate}
@@ -230,6 +232,7 @@ function CurrencyRow({
       <View style={styles.rateRow}>
         <Text style={styles.rateLabel}>1 {currency.code} =</Text>
         <TextInput
+          accessibilityLabel={`1 ${currency.code} hány forint`}
           style={[styles.rowRateInput, { color: accent }]}
           value={draft}
           onChangeText={setDraft}

@@ -33,6 +33,8 @@ export function Segmented<T extends string>({
           <Pressable
             key={option.value}
             onPress={() => onChange(option.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: active }}
             style={[
               styles.item,
               active && { backgroundColor: option.color ?? theme.accent },
