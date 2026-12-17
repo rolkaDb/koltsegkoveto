@@ -148,9 +148,13 @@ fiókkal is kiadható (szervezeti fiók csak pl. hitelappokhoz kell).
 
 **Engedélyek:** a végleges manifestben csak `INTERNET` (a React Native
 alapból kéri, hívást nem indít az app), `VIBRATE`, valamint az
-alkalmazászárhoz `USE_BIOMETRIC` és `USE_FINGERPRINT`. Tároló-, médiaolvasó-
-(`READ_MEDIA_IMAGES`, az expo-screen-capture hozná) és fedőablak-engedély
-tiltva.
+alkalmazászárhoz `USE_BIOMETRIC` és `USE_FINGERPRINT`, továbbá Android 14-től
+`DETECT_SCREEN_CAPTURE` (az expo-screen-capture indításkor regisztrál egy
+képernyőkép-figyelőt; nélküle az app indításkor összeomlik – ezt a 2026-12-17-i
+helyi build mutatta meg). Ez „normál” engedély: telepítéskor magától megkapja,
+nem kérdez rá, és csak azt jelzi, hogy készült-e képernyőkép, a képet nem látja.
+Tároló-, médiaolvasó- (`READ_MEDIA_IMAGES`, az expo-screen-capture hozná) és
+fedőablak-engedély tiltva.
 
 **Adatbiztonság és a zár:** az azonosítást az Android végzi, az app csak a
 sikeres/sikertelen eredményt kapja, biometrikus adatot nem lát és nem tárol –
