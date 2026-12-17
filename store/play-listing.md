@@ -171,12 +171,16 @@ az adatbiztonsági űrlap válaszai („nem gyűjt adatot”) változatlanok.
 **Képernyőképek sorrendje** (`store/screenshots/`, Android-emulátorról, 9:41-es
 demó állapotsorral, kitalált demóadatokkal):
 
-1. `1-kezdolap.png` – Kezdőlap: havi egyenleg, 40 napos sorozat, „Fa” szint, havi keret 83%
-2. `2-rogzites.png` – gyors rögzítés kategóriákkal, alatta a legutóbbi tételek
-3. `3-statisztika.png` – bevétel/kiadás arány fánkdiagramon, kiadások kategóriánként
-4. `4-tetelek.png` – a hónap tételei, ismétlődő fizetéssel
-5. `5-szinvilag.png` – Profil: nyolc színvilág (Rózsakert kiválasztva)
+1. `1-kezdolap.png` – Kezdőlap: havi egyenleg, 49 napos sorozat, „Fa” szint, havi keret 94%
+2. `2-keretek-celok.png` – keret kategóriánként és a megtakarítási célok a Kezdőlapon
+3. `3-rogzites.png` – gyors rögzítés kategóriákkal, alatta a legutóbbi tételek
+4. `4-havi-statisztika.png` – bevétel/kiadás arány fánkdiagramon, kiadások kategóriánként
+5. `5-eves-attekintes.png` – éves nézet: havi oszlopok, átlag, összevetés az előző évvel
+6. `6-kereses.png` – keresés a tételekben („Tesco” 2026 egészében, 34 találat)
+7. `7-megtakaritasi-celok.png` – megtakarítási célok határidővel, havi szükséges összeggel
+8. `8-sotet-tema.png` – Kezdőlap az „Éjfél rózsa” sötét színvilággal
 
-A demóadatokat egy mentésfájl visszatöltésével töltöttük be (ez egyben a
+A demóadatokat (2025 január – 2026 december, 780 tétel, 3 cél) egy mentésfájl
+visszatöltésével töltöttük be a 2026-12-17-i helyi release buildbe (ez egyben a
 visszaállítás próbája is volt); a „Mentés mappába” gomb a Documents mappába
 helyesen mentett.

@@ -4,7 +4,12 @@ import type { ReactNode } from 'react';
 import { useThemedStyles } from '../lib/store';
 import type { Theme } from '../lib/theme';
 
-/** Lágy árnyék. Androidon az `elevation` adja ugyanezt. */
+/**
+ * Lágy árnyék. Androidon az `elevation` adja ugyanezt – de csak világos
+ * témában: a sötét témák kártyája félig áttetsző, és azon át az Android
+ * árnyéka világosabb belső téglalapként látszana (sötét háttéren árnyék
+ * amúgy sem látszik).
+ */
 export function cardShadow(t: Theme) {
   return Platform.select({
     ios: {
@@ -13,7 +18,7 @@ export function cardShadow(t: Theme) {
       shadowRadius: 16,
       shadowOffset: { width: 0, height: 6 },
     },
-    default: { elevation: 2 },
+    default: t.dark ? { elevation: 0 } : { elevation: 2 },
   });
 }
 
