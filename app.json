@@ -38,7 +38,8 @@
           "faceIDPermission": "A Face ID-val nyithatod meg a Költségvetőt, ha bekapcsolod az alkalmazászárat."
         }
       ],
-      "expo-router"
+      "expo-router",
+      "./plugins/withUploadSigning"
     ],
     "extra": {
       "router": {},
